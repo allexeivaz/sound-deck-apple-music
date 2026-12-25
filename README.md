@@ -2,7 +2,7 @@
 
 App não oficial para ouvir Apple Music na Google TV, Android TV e Fire TV, usando só o controle remoto.
 
-**[Baixar o APK](https://github.com/allexeivaz/apple-music-android-fire-tv/releases/latest/download/SoundDeck.apk)** · [Todas as versões](https://github.com/allexeivaz/apple-music-android-fire-tv/releases)
+**[Baixar o APK](https://github.com/allexeivaz/sound-deck-apple-music/releases/latest/download/SoundDeck.apk)** · [Todas as versões](https://github.com/allexeivaz/sound-deck-apple-music/releases)
 
 O SoundDeck abre o player web oficial (music.apple.com) e acrescenta o que falta para usá-lo na TV: navegação por setas, tela cheia com letra, teclas de mídia e música em segundo plano. O login, a assinatura e a proteção das músicas (DRM) continuam sendo os da Apple.
 
@@ -39,7 +39,7 @@ O app não está em lojas. A TV vai pedir permissão para instalar apps de fonte
 3. Abra este endereço no app e confirme a instalação:
 
 ```
-https://github.com/allexeivaz/apple-music-android-fire-tv/releases/latest/download/SoundDeck.apk
+https://github.com/allexeivaz/sound-deck-apple-music/releases/latest/download/SoundDeck.apk
 ```
 
 ### Pelo computador

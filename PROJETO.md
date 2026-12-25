@@ -168,4 +168,4 @@ Renomeie `app/build/outputs/apk/release/app-release.apk` para `SoundDeck.apk`, p
 - Fire TV: entrar na conta e testar música completa, letra e segundo plano. Novidades ainda pode parar por quase 10 s.
 - Fire TV com Vega OS não roda este app.
 - Nas TVs do dono o app usa assinatura de teste. O APK público usa outra: na Google TV, instalar um exige desinstalar o outro.
-- Código em https://github.com/allexeivaz/apple-music-android-fire-tv (público). O APK público vai em Releases; os das TVs, com o logo da Apple, não.
+- Código em https://github.com/allexeivaz/sound-deck-apple-music (público). O APK público vai em Releases; os das TVs, com o logo da Apple, não.
