@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">TV Music Player</string>
+    <string name="channel_playback">Reprodução</string>
+    <string name="previous">Anterior</string>
+    <string name="play_pause">Reproduzir ou pausar</string>
+    <string name="next">Próxima</string>
+    <string name="cursor_on">Modo cursor: setas movem, OK clica</string>
+    <string name="cursor_off">Modo de navegação</string>
+    <string name="offline">Sem conexão com o Apple Music.\nPressione OK para tentar de novo.</string>
+    <string name="no_webview">O Android System WebView não está disponível nesta TV.</string>
+</resources>
