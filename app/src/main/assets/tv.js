@@ -726,25 +726,30 @@
     return [pp.catalogId, pp.id, item.id].find((x) => /^\d+$/.test(x || ''));
   }
 
-  // Letra da própria Apple, pela sessão do usuário.
+  // Letra da própria Apple, pela sessão do usuário. A capa só vai para o centro quando se sabe
+  // que não há letra; até lá fica onde está, para não ir e voltar a cada troca de música.
   async function loadLyrics(m, item, song) {
     np.lines = [];
     np.line = -2;
     np.lyrics.textContent = '';
     np.lyrics.style.transform = '';
     np.lyrics.removeAttribute('data-plain');
-    np.root.setAttribute('data-nolyrics', '');
     const id = catalogId(item);
-    if (!id) return;
-    let doc;
-    try {
-      const res = await m.api.music('/v1/catalog/' + m.storefrontId + '/songs/' + id + '/lyrics');
-      doc = new DOMParser().parseFromString(res.data.data[0].attributes.ttml, 'text/xml');
-    } catch (_) { return; }
+    let doc = null;
+    // Uma falha pode ser só da rede: tenta de novo antes de concluir que não há letra.
+    for (let i = 0; id && !doc && i < 2; i++) {
+      if (i) await new Promise((done) => setTimeout(done, 1500));
+      if (!np || np.song !== song) return;
+      try {
+        const res = await m.api.music('/v1/catalog/' + m.storefrontId + '/songs/' + id + '/lyrics');
+        doc = new DOMParser().parseFromString(res.data.data[0].attributes.ttml, 'text/xml');
+      } catch (_) { /* sem letra ou sem rede */ }
+    }
     if (!np || np.song !== song) return;
-    const lines = [...doc.getElementsByTagName('p')]
+    const lines = !doc ? [] : [...doc.getElementsByTagName('p')]
       .map((p) => ({ begin: seconds(p.getAttribute('begin')), end: seconds(p.getAttribute('end')), text: p.textContent.trim() }))
       .filter((l) => l.text);
+    np.root.toggleAttribute('data-nolyrics', !lines.length);
     if (!lines.length) return;
     for (const l of lines) {
       l.el = document.createElement('div');
@@ -760,7 +765,6 @@
     }
     np.synced = lines.every((l) => Number.isFinite(l.begin));
     np.lyrics.toggleAttribute('data-plain', !np.synced);
-    np.root.removeAttribute('data-nolyrics');
     np.lines = lines;
     syncLyrics();
   }

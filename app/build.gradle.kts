@@ -14,8 +14,8 @@ android {
         if (project.hasProperty("fireTv")) applicationIdSuffix = ".fire"
         minSdk = 25          // Fire OS 6 em diante; Google TV em diante
         targetSdk = 35
-        versionCode = 20
-        versionName = "1.2.8"
+        versionCode = 21
+        versionName = "1.2.9"
     }
     // Assinatura do APK público. A chave fica fora do repositório; sem ela, o release sai sem assinatura.
     val signing = file(System.getProperty("user.home") + "/.android/tvmusic-release.properties")

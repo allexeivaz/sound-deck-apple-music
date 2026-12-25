@@ -72,6 +72,9 @@ A cada segundo, o app chama `__tv.state()` na página para saber o que está toc
 - Antes, sem passar pelo menu lateral, só se chegava à barra no fim da página. Agora basta segurar Voltar (ou Menu) em qualquer lugar, ou apertar a direita em uma música da lista. Voltar ou cima devolve ao mesmo item.
 - Nas fileiras de cartões a direita não vai à barra, para quem segura a seta não cair nela sem querer.
 
+### 1.2.9: capa parada na troca de música
+- Em "Tocando agora", a capa ia para o centro a cada troca e voltava quando a letra chegava. Agora só vai para o centro depois de confirmar que não há letra (duas tentativas). Testado com quatro trocas reais na Google TV e com trocas simuladas, inclusive sem letra, na Fire TV.
+
 ## Controle remoto
 
 | Tecla | Ação |
@@ -90,7 +93,7 @@ Em "Tocando agora": esquerda e direita escolhem o botão, cima vai à barra de t
 
 ## Situação dos testes
 
-Versão 1.2.8 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 mudaram o ícone, o nome, as cores nas páginas claras e os atalhos para a barra. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
+Versão 1.2.9 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 mudaram o ícone, o nome, as cores nas páginas claras, os atalhos para a barra e a troca de música em "Tocando agora". Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
 
 | Item | Google TV (TCL, Android 12) | Fire TV Stick 3ª geração (Fire OS 7) |
 |---|---|---|

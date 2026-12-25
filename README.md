@@ -58,10 +58,10 @@ Desligue a depuração da TV quando terminar.
 
 ### Conferir o arquivo
 
-SHA-256 do APK 1.2.8:
+SHA-256 do APK 1.2.9:
 
 ```
-6d436263fc5c8d1b6d47e2dc2227ddc13a543c34f10d235b33c35843998617cd
+95b00a9636e11a78ba9b86bfa753a886a0904267a2c53f7ecf18847fe870b814
 ```
 
 ### Atualizar
