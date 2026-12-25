@@ -142,4 +142,4 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradl
 - Fire TV: entrar na conta e testar música completa, letra e segundo plano. Novidades ainda pode parar por quase 10 s.
 - Fire TV com Vega OS não roda este app.
 - O APK usa assinatura de teste, criada neste Mac. Para distribuir, é preciso uma assinatura definitiva; trocar de assinatura exige desinstalar a versão atual.
-- Código em https://github.com/allexeivaz/applemusic (público). Os APKs não vão para lá.
+- Código em https://github.com/allexeivaz/apple-music-android-fire-tv (público). Os APKs não vão para lá.
