@@ -451,6 +451,9 @@
       waiting = 0;
     }
     if (z === 'main' && dir === 'right') {
+      // Em lista de músicas não há nada à direita: atalho para a barra. Nas fileiras de cartões
+      // não, para quem segura a seta não cair na barra sem querer.
+      if (from.matches('.songs-list-row') && focusPlayer()) return 'player';
       const shelf = shelfOf(from);
       const more = shelf && !from.matches('.title__button') && all.find((e) => title(e) === shelf);
       if (more) { focus(more); return 'title'; }
@@ -482,6 +485,15 @@
   }
 
   const focusPlayer = () => focusBar('toggle');
+
+  /** Atalho de qualquer lugar para a barra. Devolve 'cursor' se já estava nela ou se não há barra. */
+  function shortcut() {
+    lastKey = performance.now();
+    clearInterval(entering);
+    if (np) { closeNowPlaying(); focusBar('cover'); return 'player'; }
+    if (slot || openLayer()) return 'cursor';
+    return focusPlayer() ? 'player' : 'cursor';
+  }
 
   // Devolve {tap:[x,y]} quando é preciso um toque real (abre o teclado da TV).
   function select() {
@@ -834,6 +846,6 @@
     };
   }
 
-  window.__tv = { move, select, options, back, media, state, focusPlayer };
+  window.__tv = { move, select, options, back, media, state, shortcut };
   addStyle();
 })();

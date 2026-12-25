@@ -58,10 +58,10 @@ Desligue a depuração da TV quando terminar.
 
 ### Conferir o arquivo
 
-SHA-256 do APK 1.2.7:
+SHA-256 do APK 1.2.8:
 
 ```
-88b263b16527a728395a9a51343e082d15fbe98231b136688ea0373d3068716c
+6d436263fc5c8d1b6d47e2dc2227ddc13a543c34f10d235b33c35843998617cd
 ```
 
 ### Atualizar
@@ -86,7 +86,8 @@ Instale a versão nova por cima da atual: o login é mantido. Se você compilou 
 | Direita no fim de uma fileira | Título da fileira (ver tudo) |
 | OK longo em um item | Opções (fila, playlist, créditos...) |
 | Voltar | Fecha menu, volta de página, vai ao menu lateral, sai |
-| Voltar longo ou Menu | Liga/desliga o cursor |
+| Voltar longo ou Menu | Vai à barra de reprodução de qualquer lugar; na barra, liga o cursor (repita para desligar) |
+| Direita em uma música da lista | Vai à barra de reprodução |
 | Play, avançar, retroceder | Controlam a música, também fora do app |
 
 Na tela de login o cursor liga sozinho. Se a música estiver tocando ao sair, ela continua.
@@ -100,7 +101,7 @@ Em "Tocando agora", esquerda e direita escolhem o botão, cima vai à barra de t
 | Só toca um trecho da música | Entre com uma conta que tenha assinatura do Apple Music |
 | Tela com aviso de WebView | Instale ou atualize o Android System WebView na loja da TV |
 | "Sem conexão com o Apple Music" | Confira a internet da TV e aperte OK para tentar de novo |
-| As setas não chegam a um botão | Segure Voltar para ligar o cursor; segure de novo para desligar |
+| As setas não chegam a um botão | Segure Voltar duas vezes (a primeira vai à barra, a segunda liga o cursor); segure de novo para desligar |
 | Ícone com faixas cinza na Fire TV | Acontece com apps instalados fora da loja da Amazon; não afeta o uso |
 
 ## Privacidade e permissões

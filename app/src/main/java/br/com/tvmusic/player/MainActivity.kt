@@ -291,13 +291,13 @@ class MainActivity : Activity() {
                 } else if (event.repeatCount > 0 && event.isLongPress && !longHandled) {
                     longHandled = true
                     if (center && !cursorOn) runAndTap("options")
-                    if (event.keyCode == KeyEvent.KEYCODE_BACK) toggleCursor()
+                    if (event.keyCode == KeyEvent.KEYCODE_BACK) shortcut()
                 }
             }
             KeyEvent.ACTION_UP -> if (!longHandled && !event.isCanceled) when {
                 center -> ok()
                 event.keyCode == KeyEvent.KEYCODE_BACK -> back()
-                event.keyCode == KeyEvent.KEYCODE_MENU -> toggleCursor()
+                event.keyCode == KeyEvent.KEYCODE_MENU -> shortcut()
             }
         }
         return true
@@ -358,6 +358,15 @@ class MainActivity : Activity() {
     /** Tocando, vai para segundo plano; parado, fecha de verdade. */
     private fun leave() {
         if (Player.state.playing) moveTaskToBack(true) else finish()
+    }
+
+    /** Leva à barra de reprodução; se o foco já está nela, liga o cursor. */
+    private fun shortcut() {
+        val view = web
+        if (cursorOn || popup != null || view == null) return toggleCursor()
+        view.evaluateJavascript("window.__tv?__tv.shortcut():'cursor'") { result ->
+            if (result?.trim('"') != "player") toggleCursor()
+        }
     }
 
     private fun toggleCursor() {

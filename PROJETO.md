@@ -68,6 +68,10 @@ A cada segundo, o app chama `__tv.state()` na página para saber o que está toc
 - Primeiro APK público, com assinatura definitiva, sem logos da Apple e sem modo de depuração.
 - Playlists e álbuns de capa clara deixam a página clara (`is-light-theme` no site), e o menu lateral, sempre escuro, ficava com texto preto. O menu agora mantém o texto claro, e o foco escurece nessas páginas.
 
+### 1.2.8: atalhos para a barra de reprodução
+- Antes, sem passar pelo menu lateral, só se chegava à barra no fim da página. Agora basta segurar Voltar (ou Menu) em qualquer lugar, ou apertar a direita em uma música da lista. Voltar ou cima devolve ao mesmo item.
+- Nas fileiras de cartões a direita não vai à barra, para quem segura a seta não cair nela sem querer.
+
 ## Controle remoto
 
 | Tecla | Ação |
@@ -79,13 +83,14 @@ A cada segundo, o app chama `__tv.state()` na página para saber o que está toc
 | Direita no fim da fileira | Título da fileira (ver tudo) |
 | OK longo | Opções da música |
 | Voltar | Fecha, volta ou sai |
-| Voltar longo ou Menu | Liga ou desliga o cursor |
+| Voltar longo ou Menu | Barra de reprodução; se já está nela, liga o cursor (repetir desliga) |
+| Direita em uma música da lista | Barra de reprodução |
 
 Em "Tocando agora": esquerda e direita escolhem o botão, cima vai à barra de tempo (esquerda e direita pulam 10 s) e Voltar fecha.
 
 ## Situação dos testes
 
-Versão 1.2.7 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 só mudaram o ícone, o nome e as cores nas páginas claras. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
+Versão 1.2.8 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 mudaram o ícone, o nome, as cores nas páginas claras e os atalhos para a barra. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
 
 | Item | Google TV (TCL, Android 12) | Fire TV Stick 3ª geração (Fire OS 7) |
 |---|---|---|
@@ -98,6 +103,7 @@ Versão 1.2.7 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 só mudaram o 
 | Login e música completa | Funciona (1.1.1) | Não testado |
 | Música fora do app | Funciona (1.1.1) | Não testado |
 | Mini player e "Tocando agora" com letra | Funciona (1.1.1) | Não testado |
+| Atalhos para a barra | Funciona (1.2.8) | Funciona (1.2.8) |
 | Menu e foco em página clara | Não testado | Funciona (1.2.7) |
 | APK público: abrir e navegar | Não testado | Funciona (1.2.7) |
 | Ícones azuis quando ativos | Testado só no Chrome | Testado só no Chrome |
