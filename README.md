@@ -44,3 +44,16 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 - `app/src/main/assets/tv.js`: foco, menus e leitura do estado do player. Se a Apple mudar o site, o ajuste é aqui.
 - `MainActivity.kt`: WebView, teclas, cursor, login. `PlaybackService.kt`: sessão de mídia e segundo plano.
+
+## Créditos
+
+A ideia de colocar uma interface de TV sobre o player web oficial da Apple já existia nestes projetos, que serviram de referência:
+
+- [AMTV](https://github.com/megarohas/apple-music-android-tv), de **megarohas** (licença MIT): o projeto original.
+- [encore](https://github.com/chris-elric/apple-music-android-tv), de **chris-elric** (licença MIT): derivado do AMTV.
+
+Também foi consultada a documentação do [apple-music-tv](https://github.com/JObersi10/apple-music-tv), de **JObersi10** (licença GPL-3.0), que segue outro caminho técnico.
+
+O código deste app foi escrito do zero: nenhum código, imagem ou APK desses projetos foi incluído. O Gradle Wrapper (`gradlew`) é do projeto Gradle, com licença Apache 2.0.
+
+Apple Music é marca da Apple Inc. Este app não tem vínculo com a Apple nem com os autores acima.
