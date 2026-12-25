@@ -7,3 +7,5 @@ local.properties
 .DS_Store
 .kotlin/
 *.apk
+# Logo da Apple: só nas TVs do dono, fora do repositório público
+app/src/debug/

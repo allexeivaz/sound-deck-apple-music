@@ -58,6 +58,11 @@ A cada segundo, o app chama `__tv.state()` na página para saber o que está toc
 - Fileiras preparadas adiantado, quando nenhuma tecla está sendo apertada: revelar uma custa cerca de 0,3 s.
 - `AudioContext` desligado: só serve às prévias de quem não assina, e parava a TV por mais de 1 s ao abrir playlists.
 
+### 1.2.1 a 1.2.6: ícone e nome
+- Nas TVs, o app aparece como "Apple Music", com o logo. Isso fica em `app/src/debug/`, fora do repositório público, porque são marcas da Apple. Quem compilar pelo GitHub vê "TV Music Player" e o ícone próprio.
+- A Fire TV mostra um quadrado com faixas cinza para qualquer app instalado fora da loja da Amazon. Foram testados `banner` e `logo`, no app e na tela principal, sem efeito.
+- A Fire TV guarda o ícone pelo identificador do app, mesmo depois de reinstalar. Por isso ela usa uma versão própria (`-PfireTv`, identificador `br.com.tvmusic.player.fire`). Trocar o ícone de novo exige outro identificador e novo login.
+
 ## Controle remoto
 
 | Tecla | Ação |
@@ -75,7 +80,7 @@ Em "Tocando agora": esquerda e direita escolhem o botão, cima vai à barra de t
 
 ## Situação dos testes
 
-Versão 1.2.0 instalada nas duas TVs em 25/12/2026. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
+Versão 1.2.6 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 só mudaram o ícone e o nome. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
 
 | Item | Google TV (TCL, Android 12) | Fire TV Stick 3ª geração (Fire OS 7) |
 |---|---|---|
@@ -117,6 +122,8 @@ Versão 1.2.0 instalada nas duas TVs em 25/12/2026. Um número entre parênteses
 ## Compilar e instalar
 
 Ferramentas instaladas neste Mac pelo Homebrew: JDK 17, Gradle e Android SDK 35.
+
+Para a Fire TV, acrescente `-PfireTv`. Se a compilação falhar com nomes como "arquivo 2", a pasta está sendo sincronizada: acrescente `-PbuildRoot=/pasta/fora/de/Documentos` (o APK sai em `app/outputs/apk/debug/` dentro dela).
 
 ```bash
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew assembleDebug lintDebug
