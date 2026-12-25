@@ -1,4 +1,4 @@
-# TV Music Player: histórico e regras
+# SoundDeck: histórico e regras
 
 Registro do que foi feito e do que respeitar ao mexer no projeto. Para instalar e usar, veja o [README](README.md).
 
@@ -59,9 +59,14 @@ A cada segundo, o app chama `__tv.state()` na página para saber o que está toc
 - `AudioContext` desligado: só serve às prévias de quem não assina, e parava a TV por mais de 1 s ao abrir playlists.
 
 ### 1.2.1 a 1.2.6: ícone e nome
-- Nas TVs, o app aparece como "Apple Music", com o logo. Isso fica em `app/src/debug/`, fora do repositório público, porque são marcas da Apple. Quem compilar pelo GitHub vê "TV Music Player" e o ícone próprio.
+- Nas TVs, o app aparece como "Apple Music", com o logo. Isso fica em `app/src/debug/`, fora do repositório público, porque são marcas da Apple. Quem compilar pelo GitHub vê "SoundDeck" e o ícone próprio.
 - A Fire TV mostra um quadrado com faixas cinza para qualquer app instalado fora da loja da Amazon. Foram testados `banner` e `logo`, no app e na tela principal, sem efeito.
 - A Fire TV guarda o ícone pelo identificador do app, mesmo depois de reinstalar. Por isso ela usa uma versão própria (`-PfireTv`, identificador `br.com.tvmusic.player.fire`). Trocar o ícone de novo exige outro identificador e novo login.
+
+### 1.2.7: SoundDeck, APK público e páginas claras
+- O nome público passou de "TV Music Player" para SoundDeck. O identificador (`br.com.tvmusic.player`) não mudou.
+- Primeiro APK público, com assinatura definitiva, sem logos da Apple e sem modo de depuração.
+- Playlists e álbuns de capa clara deixam a página clara (`is-light-theme` no site), e o menu lateral, sempre escuro, ficava com texto preto. O menu agora mantém o texto claro, e o foco escurece nessas páginas.
 
 ## Controle remoto
 
@@ -80,7 +85,7 @@ Em "Tocando agora": esquerda e direita escolhem o botão, cima vai à barra de t
 
 ## Situação dos testes
 
-Versão 1.2.6 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 só mudaram o ícone e o nome. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
+Versão 1.2.7 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 só mudaram o ícone, o nome e as cores nas páginas claras. Um número entre parênteses marca a versão em que o item foi testado, sem repetição depois.
 
 | Item | Google TV (TCL, Android 12) | Fire TV Stick 3ª geração (Fire OS 7) |
 |---|---|---|
@@ -93,6 +98,8 @@ Versão 1.2.6 instalada nas duas TVs em 25/12/2026; desde a 1.2.0 só mudaram o 
 | Login e música completa | Funciona (1.1.1) | Não testado |
 | Música fora do app | Funciona (1.1.1) | Não testado |
 | Mini player e "Tocando agora" com letra | Funciona (1.1.1) | Não testado |
+| Menu e foco em página clara | Não testado | Funciona (1.2.7) |
+| APK público: abrir e navegar | Não testado | Funciona (1.2.7) |
 | Ícones azuis quando ativos | Testado só no Chrome | Testado só no Chrome |
 
 ## Regras
@@ -137,9 +144,19 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradl
 /opt/homebrew/share/android-commandlinetools/platform-tools/adb -s IP_DA_TV:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+### Publicar uma versão
+
+A chave fica só neste Mac, em `~/.android/tvmusic-release.jks` e `~/.android/tvmusic-release.properties`. Guarde uma cópia dos dois: sem eles não dá para atualizar o app de quem já instalou. Nunca envie esses arquivos ao GitHub.
+
+```bash
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew assembleRelease lintRelease
+```
+
+Renomeie `app/build/outputs/apk/release/app-release.apk` para `SoundDeck.apk`, porque o link do README depende desse nome, anexe-o a uma nova Release e atualize o SHA-256 no README.
+
 ## Pendências
 
 - Fire TV: entrar na conta e testar música completa, letra e segundo plano. Novidades ainda pode parar por quase 10 s.
 - Fire TV com Vega OS não roda este app.
-- O APK usa assinatura de teste, criada neste Mac. Para distribuir, é preciso uma assinatura definitiva; trocar de assinatura exige desinstalar a versão atual.
-- Código em https://github.com/allexeivaz/apple-music-android-fire-tv (público). Os APKs não vão para lá.
+- Nas TVs do dono o app usa assinatura de teste. O APK público usa outra: na Google TV, instalar um exige desinstalar o outro.
+- Código em https://github.com/allexeivaz/apple-music-android-fire-tv (público). O APK público vai em Releases; os das TVs, com o logo da Apple, não.

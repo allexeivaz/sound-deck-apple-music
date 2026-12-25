@@ -40,7 +40,7 @@ class PlaybackService : Service() {
                 NotificationChannel(CHANNEL, getString(R.string.channel_playback), NotificationManager.IMPORTANCE_LOW)
             )
         }
-        session = MediaSession(this, "TVMusicPlayer").apply {
+        session = MediaSession(this, "SoundDeck").apply {
             setCallback(object : MediaSession.Callback() {
                 override fun onPlay() = Player.send("play")
                 override fun onPause() = Player.send("pause")

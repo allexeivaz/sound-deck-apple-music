@@ -22,6 +22,17 @@
     [data-tv-kind=button]{background-color:rgba(255,255,255,.24)!important;border-radius:10px!important;
       box-shadow:0 0 0 5px rgba(255,255,255,.24)!important}
     [data-tv-kind=solid]{transform:scale(1.07)!important;box-shadow:0 0 0 3px rgba(255,255,255,.75)!important}
+    /* Capas claras deixam a página inteira clara (is-light-theme). O menu continua escuro, então
+       volta às cores claras de texto; e o foco, que é branco, precisa escurecer para aparecer. */
+    .is-light-theme .navigation{--systemPrimary:var(--systemPrimary-onDark)!important;
+      --systemSecondary:var(--systemSecondary-onDark)!important;--systemTertiary:var(--systemTertiary-onDark)!important;
+      --systemQuaternary:var(--systemQuaternary-onDark)!important;--systemQuinary:var(--systemQuinary-onDark)!important}
+    .is-light-theme .navigation .navigation-item--selected{--navSidebarSelectedState:#ffffff14!important}
+    .is-light-theme main [data-tv-kind=card]{background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 9px #1f1f1f!important}
+    .is-light-theme main [data-tv-kind=row]{background-color:rgba(0,0,0,.14)!important}
+    .is-light-theme main [data-tv-kind=button]{background-color:rgba(0,0,0,.18)!important;
+      box-shadow:0 0 0 5px rgba(0,0,0,.18)!important}
+    .is-light-theme main [data-tv-kind=solid]{box-shadow:0 0 0 4px #fff,0 0 0 8px rgba(0,0,0,.6)!important}
     .upsell-banner,[data-testid="banner-container"],[data-testid="native-cta-button"],.shelf-grid-nav__arrow{display:none!important}
     *{backdrop-filter:none!important}
     .player-bar>*{background-color:#2b2b2d!important;border-radius:28px!important}
